@@ -58,12 +58,12 @@ const coreTeam = [
 export default function AboutPage() {
   return (
     <main className="relative min-h-screen bg-[#071A14] text-[#F1F6F3] pt-32 pb-28 px-6 overflow-hidden selection:bg-emerald-300 selection:text-[#071A14]">
-      {/* Nuansa cahaya hijau lembut biar gak datar */}
+      {/* Nuansa cahaya hijau lembut */}
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[46rem] h-[28rem] rounded-full bg-[#134232]/40 blur-3xl" />
 
-      <div className="relative max-w-5xl mx-auto space-y-24">
-        {/* 1. Intro Hangat */}
-        <section className="space-y-6 max-w-3xl">
+      <div className="relative max-w-6xl mx-auto space-y-24">
+        {/* 1. Header / Intro */}
+        <section className="text-center max-w-3xl mx-auto space-y-5">
           <p className="text-sm font-medium text-emerald-300/90">
             Tentang Wellness Community — Telkom University
           </p>
@@ -85,10 +85,51 @@ export default function AboutPage() {
           </p>
         </section>
 
-        {/* 2. Visi & Misi */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Visi */}
-          <div className="lg:col-span-5 bg-[#0F2E23] border border-[#1E4A3A] rounded-3xl p-8 sm:p-9 flex flex-col justify-between">
+        {/* 2. Core Values - Posisi Asli (3 di atas, 2 di tengah bawah) */}
+        <section>
+          <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
+            <p className="text-sm font-medium text-emerald-300/90">
+              Core Values
+            </p>
+            <h2 className="text-3xl font-semibold tracking-tight text-white">
+              5 Pilar Culture Wellcomm
+            </h2>
+            <p className="text-[#9AB5A7] text-sm leading-relaxed">
+              Nilai-nilai sederhana yang jadi pegangan kami di setiap kegiatan,
+              obrolan, dan ruang kolaborasi sehari-hari.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-6">
+            {coreValues.map((item) => {
+              const IconComponent = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] p-7 rounded-3xl bg-[#0B231B]/90 border border-[#183C2F] hover:border-emerald-400/35 transition-colors text-center flex flex-col items-center"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-[#13382B] text-emerald-300 flex items-center justify-center mb-5">
+                    <IconComponent size={22} strokeWidth={1.8} />
+                  </div>
+                  <h3 className="text-lg font-semibold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs font-medium text-emerald-300/80 mt-0.5 mb-3">
+                    {item.subtitle}
+                  </p>
+                  <p className="text-[#B8CEC2] text-sm leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 3. Vision & Mission - Posisi Asli (2 Kolom Sejajar) */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {/* Vision */}
+          <div className="bg-[#0F2E23] border border-[#1E4A3A] rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
             <div className="space-y-4">
               <h2 className="text-sm font-semibold text-emerald-300">
                 Visi Kami
@@ -103,13 +144,16 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <p className="mt-8 pt-5 border-t border-white/10 text-xs font-medium text-[#96B5A5]">
-              #HealAndGrowTogether
-            </p>
+            <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-[#96B5A5]">
+              <span>Telkom University</span>
+              <span className="text-emerald-300 font-medium">
+                #HealAndGrowTogether
+              </span>
+            </div>
           </div>
 
-          {/* Misi */}
-          <div className="lg:col-span-7 bg-[#0B231B] border border-[#183C2F] rounded-3xl p-8 sm:p-9">
+          {/* Mission */}
+          <div className="bg-[#0B231B] border border-[#183C2F] rounded-3xl p-8 sm:p-10 flex flex-col">
             <h2 className="text-sm font-semibold text-emerald-300 mb-6">
               Misi yang Kami Jalankan
             </h2>
@@ -119,7 +163,7 @@ export default function AboutPage() {
                   <span className="shrink-0 w-6 h-6 rounded-full bg-emerald-400/15 text-emerald-300 flex items-center justify-center mt-0.5">
                     <Check size={14} strokeWidth={2.5} />
                   </span>
-                  <span className="text-[#D4E3DB] text-base leading-relaxed">
+                  <span className="text-[#D4E3DB] text-sm sm:text-base leading-relaxed">
                     {mission}
                   </span>
                 </li>
@@ -128,59 +172,13 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 3. 5 Pilar Culture Wellcomm (Sticky Kiri-Kanan) */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-4">
-          <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start space-y-3">
-            <p className="text-sm font-medium text-emerald-300/90">
-              Core Values
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-              5 Pilar Culture Wellcomm
-            </h2>
-            <p className="text-[#9AB5A7] text-sm leading-relaxed">
-              Nilai-nilai sederhana yang jadi pegangan kami di setiap kegiatan,
-              obrolan, dan ruang kolaborasi sehari-hari.
-            </p>
-          </div>
-
-          <div className="lg:col-span-8 space-y-4">
-            {coreValues.map((item) => {
-              const IconComponent = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="bg-[#0B231B]/90 rounded-2xl p-6 border border-[#183C2F] hover:border-emerald-400/35 transition-colors flex flex-col sm:flex-row items-start gap-5"
-                >
-                  <div className="shrink-0 w-12 h-12 rounded-2xl bg-[#13382B] text-emerald-300 flex items-center justify-center">
-                    <IconComponent size={22} strokeWidth={1.8} />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-baseline gap-2">
-                      <h3 className="text-lg font-semibold text-white">
-                        {item.title}
-                      </h3>
-                      <span className="text-xs font-medium text-[#8BA899]">
-                        — {item.subtitle}
-                      </span>
-                    </div>
-                    <p className="text-[#B8CEC2] text-sm leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
         {/* 4. Core Team */}
-        <section className="pt-4">
-          <div className="mb-8 space-y-1.5">
+        <section>
+          <div className="text-center mb-10 space-y-1.5">
             <p className="text-sm font-medium text-emerald-300/90">
               Pengurus Inti
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            <h2 className="text-3xl font-semibold tracking-tight text-white">
               Core Team
             </h2>
           </div>
