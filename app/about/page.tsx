@@ -13,35 +13,30 @@ const coreValues = [
     subtitle: "Kesejahteraan",
     desc: "Membangun kebiasaan hidup seimbang dan menjaga kesejahteraan dalam berbagai aspek kehidupan, baik mental, fisik, maupun sosial.",
     icon: HeartPulse,
-    accent: "bg-[#E6EFE9] text-[#1F4533]",
   },
   {
     title: "Awareness",
     subtitle: "Kesadaran",
     desc: "Mengenali diri, memahami kebutuhan, serta menyadari kondisi dan lingkungan sekitar.",
     icon: Eye,
-    accent: "bg-[#F3E9DC] text-[#7A4E24]",
   },
   {
     title: "Empathy",
     subtitle: "Kepedulian",
     desc: "Menumbuhkan empati, kepedulian, dan sikap saling mendukung terhadap sesama.",
     icon: Handshake,
-    accent: "bg-[#EFE6EB] text-[#6B3551]",
   },
   {
     title: "Inclusivity",
     subtitle: "Inklusivitas",
     desc: "Menghargai keberagaman, menghormati perbedaan, dan menciptakan ruang yang aman serta setara bagi setiap individu.",
     icon: Globe,
-    accent: "bg-[#E5EDF2] text-[#284B63]",
   },
   {
     title: "Growth & Impact",
     subtitle: "Bertumbuh & Berdampak",
     desc: "Terus mengembangkan potensi diri dan berkontribusi untuk menciptakan kebermanfaatan bagi lingkungan dan Masyarakat.",
     icon: Sprout,
-    accent: "bg-[#E9EFE4] text-[#2F5233]",
   },
 ];
 
@@ -62,62 +57,69 @@ const coreTeam = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#FAF8F4] text-[#2C2A27] pt-32 pb-28 px-6 selection:bg-[#1F4533] selection:text-[#FAF8F4]">
-      <div className="max-w-5xl mx-auto space-y-24">
+    <main className="relative min-h-screen bg-[#071A14] text-[#F1F6F3] pt-32 pb-28 px-6 overflow-hidden selection:bg-emerald-300 selection:text-[#071A14]">
+      {/* Nuansa cahaya hijau lembut biar gak datar */}
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[46rem] h-[28rem] rounded-full bg-[#134232]/40 blur-3xl" />
+
+      <div className="relative max-w-5xl mx-auto space-y-24">
         {/* 1. Intro Hangat */}
         <section className="space-y-6 max-w-3xl">
-          <p className="text-sm font-medium text-[#2D5A43]">
+          <p className="text-sm font-medium text-emerald-300/90">
             Tentang Wellness Community — Telkom University
           </p>
 
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.2] text-[#1E1D1B]">
-            Ruang aman untuk jeda, merawat diri, dan bertumbuh bareng di kampus.
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.2] text-white">
+            Ruang aman untuk jeda,{" "}
+            <span className="text-emerald-300">merawat diri</span>, dan
+            bertumbuh bareng di kampus.
           </h1>
 
-          <p className="text-[#5C5750] text-base sm:text-lg leading-relaxed">
+          <p className="text-[#B8CEC2] text-base sm:text-lg leading-relaxed">
             Wellness Community hadir sebagai ruang kolaboratif bagi mahasiswa
             Telkom University untuk saling menjaga kesehatan mental, membangun
             kebiasaan positif, dan berjalan bersama lewat semangat{" "}
-            <span className="text-[#1F4533] font-semibold">
+            <span className="text-emerald-300 font-semibold">
               #HealAndGrowTogether
             </span>
             .
           </p>
         </section>
 
-        {/* 2. Visi & Misi (Ringan & Adem) */}
+        {/* 2. Visi & Misi */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Visi */}
-          <div className="lg:col-span-5 bg-[#E6EFE9] rounded-3xl p-8 sm:p-9 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-[#0F2E23] border border-[#1E4A3A] rounded-3xl p-8 sm:p-9 flex flex-col justify-between">
             <div className="space-y-4">
-              <h2 className="text-sm font-semibold text-[#1F4533]">
+              <h2 className="text-sm font-semibold text-emerald-300">
                 Visi Kami
               </h2>
-              <p className="text-xl sm:text-2xl font-medium leading-snug text-[#183326]">
+              <p className="text-xl sm:text-2xl font-medium leading-snug text-white">
                 Menjadi unit kegiatan mahasiswa yang berperan aktif dalam
-                mewujudkan lingkungan Telkom University yang sehat, peduli, dan
-                berkelanjutan melalui penguatan kesejahteraan mental dan sosial
-                mahasiswa.
+                mewujudkan lingkungan Telkom University yang{" "}
+                <span className="text-emerald-300">
+                  sehat, peduli, dan berkelanjutan
+                </span>{" "}
+                melalui penguatan kesejahteraan mental dan sosial mahasiswa.
               </p>
             </div>
 
-            <p className="mt-8 pt-5 border-t border-[#1F4533]/10 text-xs font-medium text-[#2D5A43]">
+            <p className="mt-8 pt-5 border-t border-white/10 text-xs font-medium text-[#96B5A5]">
               #HealAndGrowTogether
             </p>
           </div>
 
           {/* Misi */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-9 border border-[#EAE4DA]">
-            <h2 className="text-sm font-semibold text-[#2D5A43] mb-6">
+          <div className="lg:col-span-7 bg-[#0B231B] border border-[#183C2F] rounded-3xl p-8 sm:p-9">
+            <h2 className="text-sm font-semibold text-emerald-300 mb-6">
               Misi yang Kami Jalankan
             </h2>
             <ul className="space-y-4">
               {missions.map((mission, idx) => (
                 <li key={idx} className="flex items-start gap-3.5">
-                  <span className="shrink-0 w-6 h-6 rounded-full bg-[#E6EFE9] text-[#1F4533] flex items-center justify-center mt-0.5">
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-emerald-400/15 text-emerald-300 flex items-center justify-center mt-0.5">
                     <Check size={14} strokeWidth={2.5} />
                   </span>
-                  <span className="text-[#45413B] text-base leading-relaxed">
+                  <span className="text-[#D4E3DB] text-base leading-relaxed">
                     {mission}
                   </span>
                 </li>
@@ -126,14 +128,16 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 3. 5 Pilar Culture Wellcomm (Layout Sticky Kiri-Kanan, Rapi Tanpa Bolong) */}
+        {/* 3. 5 Pilar Culture Wellcomm (Sticky Kiri-Kanan) */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-4">
           <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start space-y-3">
-            <p className="text-sm font-medium text-[#2D5A43]">Core Values</p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1E1D1B]">
+            <p className="text-sm font-medium text-emerald-300/90">
+              Core Values
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
               5 Pilar Culture Wellcomm
             </h2>
-            <p className="text-[#666058] text-sm leading-relaxed">
+            <p className="text-[#9AB5A7] text-sm leading-relaxed">
               Nilai-nilai sederhana yang jadi pegangan kami di setiap kegiatan,
               obrolan, dan ruang kolaborasi sehari-hari.
             </p>
@@ -145,24 +149,22 @@ export default function AboutPage() {
               return (
                 <div
                   key={item.title}
-                  className="bg-white rounded-2xl p-6 border border-[#EAE4DA] hover:border-[#2D5A43]/30 transition-colors flex flex-col sm:flex-row items-start gap-5"
+                  className="bg-[#0B231B]/90 rounded-2xl p-6 border border-[#183C2F] hover:border-emerald-400/35 transition-colors flex flex-col sm:flex-row items-start gap-5"
                 >
-                  <div
-                    className={`shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center ${item.accent}`}
-                  >
+                  <div className="shrink-0 w-12 h-12 rounded-2xl bg-[#13382B] text-emerald-300 flex items-center justify-center">
                     <IconComponent size={22} strokeWidth={1.8} />
                   </div>
 
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-baseline gap-2">
-                      <h3 className="text-lg font-semibold text-[#1E1D1B]">
+                      <h3 className="text-lg font-semibold text-white">
                         {item.title}
                       </h3>
-                      <span className="text-xs font-medium text-[#7A736A]">
+                      <span className="text-xs font-medium text-[#8BA899]">
                         — {item.subtitle}
                       </span>
                     </div>
-                    <p className="text-[#5C5750] text-sm leading-relaxed">
+                    <p className="text-[#B8CEC2] text-sm leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -172,11 +174,13 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 4. Core Team (Ramah & Rapi) */}
+        {/* 4. Core Team */}
         <section className="pt-4">
           <div className="mb-8 space-y-1.5">
-            <p className="text-sm font-medium text-[#2D5A43]">Pengurus Inti</p>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1E1D1B]">
+            <p className="text-sm font-medium text-emerald-300/90">
+              Pengurus Inti
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
               Core Team
             </h2>
           </div>
@@ -187,24 +191,26 @@ export default function AboutPage() {
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-2xl p-4 border border-[#EAE4DA] hover:border-[#2D5A43]/30 transition-colors text-center flex flex-col items-center"
+                  className="bg-[#0B231B] rounded-2xl p-4 border border-[#183C2F] hover:border-emerald-400/35 transition-colors text-center flex flex-col items-center"
                 >
-                  <div className="w-full aspect-square rounded-xl overflow-hidden bg-[#F4EFE6] mb-3.5 flex items-center justify-center">
+                  <div className="w-full aspect-square rounded-xl overflow-hidden bg-[#113126] mb-3.5 flex items-center justify-center">
                     <img
                       src={member.photo || "/logo.png"}
                       alt={member.name}
                       loading="lazy"
                       className={
                         isLogo
-                          ? "w-2/3 h-2/3 object-contain opacity-85"
+                          ? "w-2/3 h-2/3 object-contain opacity-90"
                           : "w-full h-full object-cover object-top"
                       }
                     />
                   </div>
-                  <h3 className="font-semibold text-[#1E1D1B] text-base leading-tight">
+                  <h3 className="font-semibold text-white text-base leading-tight">
                     {member.name}
                   </h3>
-                  <p className="text-xs text-[#6B655D] mt-1">{member.role}</p>
+                  <p className="text-xs text-emerald-300/85 mt-1">
+                    {member.role}
+                  </p>
                 </div>
               );
             })}
